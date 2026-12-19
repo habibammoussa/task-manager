@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager | To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header: Greeting, Live Clock, Theme Toggle -->
+    <header class="app-header">
+      <div>
+        <h1 id="greeting">Good evening!</h1>
+        <p id="live-clock" class="clock" aria-live="polite">--:--:--</p>
+      </div>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light theme" title="Toggle theme">
+        🌙
+      </button>
+    </header>
+
+    <!-- Quote of the Day -->
+    <section class="quote-box" aria-label="Quote of the day">
+      <p id="quote-text">Loading quote...</p>
+      <small id="quote-author"></small>
+    </section>
+
+    <main>
+      <!-- Progress Bar -->
+      <section class="progress-section" aria-label="Task progress">
+        <div class="progress-info">
+          <span id="task-counter">0 tasks left</span>
+          <span id="progress-label">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- Add Task Form -->
+      <form id="task-form" class="task-form">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="What needs to be done?"
+          aria-label="New task description"
+          required
+        />
+        <select id="priority-select" aria-label="Task priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input type="date" id="date-input" aria-label="Due date" />
+        <button type="submit" class="btn-add">Add</button>
+      </form>
+
+      <!-- Controls: Search, Filters, Sort -->
+      <section class="controls">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search tasks..."
+          aria-label="Search tasks"
+        />
+
+        <div class="control-row">
+          <div class="filter-buttons" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="active">Active</button>
+            <button type="button" class="filter-btn" data-filter="done">Completed</button>
+          </div>
+
+          <select id="sort-select" aria-label="Sort tasks">
+            <option value="custom">Sort: Custom (Drag)</option>
+            <option value="date">Sort: Due Date</option>
+            <option value="priority">Sort: Priority</option>
+            <option value="name">Sort: Name (A-Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Task List -->
+      <ul id="task-list" class="task-list" aria-label="Tasks list"></ul>
+      <p id="empty-state" class="empty-state" hidden>No tasks found. Add one above!</p>
+
+      <!-- Footer Action -->
+      <div class="app-footer">
+        <button type="button" id="clear-completed" class="btn-clear" disabled>
+          Clear Completed
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
